@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday</title>
+<meta charset="UTF-8">
+
+<style>
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+#notif{
+position:fixed;
+top:20px;
+right:20px;
+background:#1e293b;
+padding:15px;
+border-radius:10px;
+cursor:pointer;
+}
+
+#card{
+display:none;
+text-align:center;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+border:none;
+background:#ff4d6d;
+color:white;
+border-radius:8px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="notif" onclick="openNotif()">
+🔔 Notifikasi Baru
+</div>
+
+<div id="card">
+<h2 id="text"></h2>
+<button onclick="next()">Next</button>
+</div>
+
+<script>
+
+let msg=[
+"happy birthday pani, my sweety pisces 🤍",
+"panjang umur, sehat selalu dan bahagia terus, apapun yang udah lu lakuin sekarang dengan pencapaian lu, gw sangat sangat bangga dan gw sayang bgt sama lu
+"gw percaya hal hal baik dan orang baik kaya lu akan bawa kebahagiaan terus selamanya",
+"begitu pula dengan energi baik yg lu punya, gw yakin lu akan menerima banyak ketulusan dan rezeki yang melimpah ",
+"terima kasih karna lu udah bertahan sejauh ini, semoga lu selalu punya alasan kecil untuk hidup lebih lama misalnya makan sushi di awal bulan",
+"bertahun-tahun kita bareng, gw selalu berdoa pasti kita punya kesempatan terus untuk tumbuh sama2",
+"makasih ya udah jadi temen baik, sahabat baik gw selama ini, mari kita sama2 tumbuh dengan banyak kebaikan & kebahagiaan 🫶🏻🤍",
+]
+
+let i=0
+
+function openNotif(){
+document.getElementById("notif").style.display="none"
+document.getElementById("card").style.display="block"
+document.getElementById("text").innerHTML=msg[i]
+}
+
+function next(){
+i++
+if(i<msg.length){
+document.getElementById("text").innerHTML=msg[i]
+}else{
+document.getElementById("text").innerHTML="🎉 HAPPY BIRTHDAY 🎉"
+}
+}
+
+</script>
+
+</body>
+</html>
